@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git 原理与工作流动态演示</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1 class="title"><span>Git</span> 原理与工作流演示</h1>
+            <p class="subtitle">观察文件如何在四大区域间流转</p>
+        </header>
+
+        <div class="git-zones">
+            <div class="zone" id="zone-working">
+                <div class="zone-header red">
+                    <h3>Working Directory</h3>
+                    <p>工作区</p>
+                </div>
+                <div class="zone-desc">你在电脑上看到的真实文件目录</div>
+                <div class="file-container" id="container-working"></div>
+                <div class="zone-footer"><span id="count-working">0</span> files</div>
+            </div>
+
+            <div class="connector">
+                <div class="arrow-forward" id="arrow-add">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <span>add</span>
+                </div>
+            </div>
+
+            <div class="zone" id="zone-staging">
+                <div class="zone-header yellow">
+                    <h3>Staging Area (Index)</h3>
+                    <p>暂存区</p>
+                </div>
+                <div class="zone-desc">保存下次将要 commit 的文件列表</div>
+                <div class="file-container" id="container-staging"></div>
+                <div class="zone-footer"><span id="count-staging">0</span> files</div>
+            </div>
+
+            <div class="connector">
+                <div class="arrow-forward" id="arrow-commit">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <span>commit</span>
+                </div>
+            </div>
+
+            <div class="zone" id="zone-local">
+                <div class="zone-header green">
+                    <h3>Local Repository</h3>
+                    <p>本地仓库 (.git)</p>
+                </div>
+                <div class="zone-desc">安全保存所有提交的历史版本快照</div>
+                <div class="file-container" id="container-local"></div>
+                <div class="zone-footer"><span id="count-local">0</span> files</div>
+            </div>
+
+            <div class="connector">
+                <div class="arrow-forward" id="arrow-push">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                    <span>push</span>
+                </div>
+                <div class="arrow-backward" id="arrow-pull">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                    <span>pull</span>
+                </div>
+            </div>
+
+            <div class="zone" id="zone-remote">
+                <div class="zone-header purple">
+                    <h3>Remote Repository</h3>
+                    <p>远程仓库</p>
+                </div>
+                <div class="zone-desc">托管在网络上的团队共享代码库</div>
+                <div class="file-container" id="container-remote"></div>
+                <div class="zone-footer"><span id="count-remote">0</span> files</div>
+            </div>
+        </div>
+
+        <div class="terminal">
+            <div class="terminal-header">Terminal (Git Bash)</div>
+            <div class="terminal-body" id="terminal-log">
+                <div class="log-line">等待初始化... 请点击下方 [git init] 初始化仓库</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="btn-init" onclick="executeGit('init')" class="btn-primary">git init<small>初始化仓库 (.git)</small></button>
+            <button id="btn-create" onclick="executeGit('create')" disabled class="btn-action">新建文件<small>在工作区创建</small></button>
+            <button id="btn-add" onclick="executeGit('add')" disabled class="btn-action">git add<small>工作区 ➔ 暂存区</small></button>
+            <button id="btn-commit" onclick="executeGit('commit')" disabled class="btn-action">git commit<small>暂存区 ➔ 本地仓库</small></button>
+            <button id="btn-push" onclick="executeGit('push')" disabled class="btn-action">git push<small>本地仓库 ➔ 远程</small></button>
+            <button id="btn-pull" onclick="executeGit('pull')" disabled class="btn-action">git pull<small>远程 ➔ 本地</small></button>
+        </div>
+    </div>
+
+    <div id="fly-layer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
